@@ -6,14 +6,15 @@ from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 
 # --- CONFIGURAÇÃO ---
-# Altere os caminhos abaixo de acordo com a sua necessidade.
+# Rotas dos arquivos.
 PASTA_PARA_MONITORAR = r"E:\converter\arquivos_doc"
 PASTA_DE_SAIDA = r"E:\converter\arquivos_pdf"
 CAMINHO_SOFFICE = r"C:\Program Files\LibreOffice\program\soffice.exe"
-# Adicionado as extensões do Excel à lista de monitoramento
+# Adicionado as extensões que a automação aceita, a lista de monitoramento
 EXTENSOES_MONITORADAS = ('.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx')
-# --- FIM DA CONFIGURAÇÃO ---
 
+
+# --- Inicío da função de conversão ---
 
 def converter_para_pdf(caminho_arquivo):
     """
@@ -46,7 +47,7 @@ def converter_para_pdf(caminho_arquivo):
         
         print(f"✅ Sucesso! Arquivo convertido e salvo em: {PASTA_DE_SAIDA}")
         
-        # Se desejar apagar o arquivo original após a conversão, descomente a linha abaixo:
+        # Apagar o arquivo original após a conversão:
         os.remove(caminho_arquivo)
         print(f"Arquivo original '{caminho_arquivo}' removido.")
         return True
